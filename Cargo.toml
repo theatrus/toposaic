@@ -13,7 +13,7 @@ axum = "0.8"
 chrono = { version = "0.4", features = ["serde"] }
 directories = "6"
 futures-util = { version = "0.3", default-features = false }
-geo = "0.33"
+geo = "0.34"
 geotiff-reader = { version = "0.11", default-features = false, features = ["cog"] }
 image = { version = "0.25", default-features = false, features = ["png", "webp"] }
 reqwest = { version = "0.12", default-features = false, features = ["blocking", "json", "rustls-tls"] }
