@@ -39,7 +39,7 @@ jobs:
       # Failure here means the OIDC subject did not match the federated
       # credential. That is the single most likely thing to be wrong.
       - name: Authenticate to Azure (OIDC)
-        uses: azure/login@v3
+        uses: azure/login@dd104cccd42cbd608de2c6d3d0c5822097a29b4e # v3.1.1
         with:
           client-id: ${{ vars.AZURE_CLIENT_ID }}
           tenant-id: ${{ vars.AZURE_TENANT_ID }}
@@ -65,7 +65,7 @@ jobs:
       # it claims to test. Microsoft's action authenticates through
       # DefaultAzureCredential and so rides the azure/login session above.
       - name: Sign it
-        uses: azure/trusted-signing-action@v2
+        uses: azure/trusted-signing-action@c7ab2a863ab5f9a846ddb8265964877ef296ee82 # v2.0.0
         with:
           endpoint: ${{ vars.SIGNING_ENDPOINT }}
           trusted-signing-account-name: ${{ vars.SIGNING_ACCOUNT }}
