@@ -853,8 +853,11 @@ mod tests {
         // batched-cutback optimization. Counts may move a little under a
         // harmless retriangulation; physical dimensions, area, volume, and
         // per-material coverage may move only below print-scale tolerances.
-        assert!(report.triangles.abs_diff(4_056) <= 64);
-        assert!(report.vertices.abs_diff(2_124) <= 64);
+        // geo 0.34 places a few more vertices along buffered road edges, so
+        // the two counts come from it (4,056 and 2,124 before); the physical
+        // references are the original ones.
+        assert!(report.triangles.abs_diff(4_132) <= 64);
+        assert!(report.vertices.abs_diff(2_162) <= 64);
         let expected_bounds = [0.0, 0.0, 0.0, 60.0, 60.0, 3.65];
         for (actual, expected) in report.bounds_mm.iter().zip(expected_bounds) {
             assert!((actual - expected).abs() <= 0.000_01);
